@@ -117,6 +117,6 @@ class NeroTabletopBaseEnv(BaseEnv):
         )
 
     def _setup_lighting(self):
-        self.scene.set_ambient_light([0.38, 0.38, 0.40])
-        self.scene.add_directional_light([0.3, -0.2, -1.0], [1.2, 1.18, 1.15], shadow=True)
-        self.scene.add_directional_light([-0.4, 0.4, -0.8], [0.45, 0.45, 0.50], shadow=False)
+        self.scene.set_ambient_light([0.54, 0.55, 0.58])
+        self.scene.add_directional_light([0.3, -0.2, -1.0], [1.25, 1.23, 1.20], shadow=True)
+        self.scene.add_directional_light([-0.6, 0.35, -0.7], [0.65, 0.67, 0.72], shadow=False)

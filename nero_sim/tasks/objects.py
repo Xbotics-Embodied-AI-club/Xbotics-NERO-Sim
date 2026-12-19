@@ -42,8 +42,48 @@ def _render_material(
     rgba: tuple[float, float, float, float],
     roughness: float = 0.6,
     metallic: float = 0.0,
+    emission: tuple[float, float, float, float] | None = None,
 ) -> RenderMaterial:
-    return RenderMaterial(base_color=list(rgba), roughness=roughness, metallic=metallic)
+    mat = RenderMaterial(base_color=list(rgba), roughness=roughness, metallic=metallic)
+    if emission is not None:
+        mat.emission = list(emission)
+    return mat
+
+
+def build_studio_backdrop(scene: ManiSkillScene) -> Actor:
+    """构建纯视觉浅色影棚背景墙与地面（零碰撞体，不影响物理，避免黑色机械臂融进黑背景）。"""
+    wall_mat = _render_material(
+        (0.91, 0.93, 0.96, 1.0), roughness=0.95, emission=(0.14, 0.15, 0.17, 1.0)
+    )
+    side_mat = _render_material(
+        (0.87, 0.90, 0.94, 1.0), roughness=0.95, emission=(0.11, 0.12, 0.14, 1.0)
+    )
+    floor_mat = _render_material(
+        (0.83, 0.86, 0.90, 1.0), roughness=0.95, emission=(0.08, 0.09, 0.10, 1.0)
+    )
+
+    builder = scene.create_actor_builder()
+    # 地面（z = -0.75）
+    builder.add_box_visual(
+        pose=sapien.Pose(p=[0.40, 0.0, -0.75]),
+        half_size=[1.90, 1.90, 0.01],
+        material=floor_mat,
+    )
+    # 机械臂后方背景墙（x = -0.55）
+    builder.add_box_visual(
+        pose=sapien.Pose(p=[-0.55, 0.0, 0.55]),
+        half_size=[0.02, 1.90, 1.35],
+        material=wall_mat,
+    )
+    # 左右侧墙（y = ±1.85）
+    for sign in (-1.0, 1.0):
+        builder.add_box_visual(
+            pose=sapien.Pose(p=[0.40, sign * 1.85, 0.55]),
+            half_size=[1.90, 0.02, 1.35],
+            material=side_mat,
+        )
+    builder.initial_pose = sapien.Pose()
+    return builder.build_static(name="studio_backdrop")
 
 
 def build_table_and_mat(
@@ -52,7 +92,9 @@ def build_table_and_mat(
     mat_size: tuple[float, float, float] = (0.56, 0.92, MAT_HEIGHT),
     center_x: float = 0.40,
 ) -> tuple[Actor, Actor]:
-    """构建静态桌面与深灰哑光工作垫（顶面 z = MAT_HEIGHT）。"""
+    """构建浅色影棚背景、静态桌面与深灰哑光工作垫（顶面 z = MAT_HEIGHT）。"""
+    build_studio_backdrop(scene)
+
     table_builder = scene.create_actor_builder()
     table_half = [s / 2.0 for s in table_size]
     table_builder.add_box_collision(
