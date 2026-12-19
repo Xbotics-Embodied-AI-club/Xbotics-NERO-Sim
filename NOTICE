@@ -1,0 +1,9 @@
+nero-sim
+Copyright 2026 Xbotics Embodied AI Club
+
+This package includes robot URDF and mesh assets under `nero_sim/robots/assets/`
+derived from the `agx_arm_urdf` NERO 7-DoF + native parallel gripper description
+(MIT License, Copyright (c) 2026 aalicecc).
+
+The `DownsampleObsWrapper` and `ColorJitterWrapper` design in `nero_sim/wrappers.py`
+follows the same ManiSkill3 wrapper pattern established in `so101-sim` (MIT).
