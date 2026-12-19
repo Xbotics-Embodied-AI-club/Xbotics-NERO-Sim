@@ -6,6 +6,8 @@
 
 ## 三个分发场景
 
+![三个 NERO 分发任务总览（3/4 视角与顶视相机）](docs/images/tasks_overview.png)
+
 | 环境 ID | 本体 | 状态/动作维数 | 相机通道 | 说明 |
 | --- | --- | --- | --- | --- |
 | `NeroPickCube-v1` | 单臂 NERO | 8 维（7 臂关节 + 1 夹爪） | `top`, `wrist` | 强化学习主任务：抓取红块移至三维目标点 |
@@ -13,6 +15,16 @@
 | `NeroBimanualHandover-v1` | 双臂 NERO（`MultiAgent`） | 16 维（左 8 + 右 8） | `top`, `wrist_left`, `wrist_right` | 双臂跨区接力放盘（左臂交接至中央垫，右臂放入陶瓷圆盘） |
 
 本包只保留唯一一份机器人几何（`nero_sim/robots/assets/nero_gripper.urdf`），单臂与双臂共用它，关节限位全部从 URDF 现读。
+
+### 多视角任务演示
+
+**单臂抓取入盒（`NeroPickPlaceBin-v1`，3/4 视角 + `top` + `wrist`）**
+
+![单臂抓取入盒多视角演示](docs/images/single_pick_place_bin.png)
+
+**双臂跨区接力放盘（`NeroBimanualHandover-v1`，3/4 视角 + `top` + `wrist_left` + `wrist_right`）**
+
+![双臂跨区接力放盘多视角演示](docs/images/bimanual_handover.png)
 
 ## 口径约定
 
